@@ -71,7 +71,7 @@
   .cover img,.cover video{display:block;width:100%;max-height:340px;object-fit:contain;background:#000}
   .note{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}
   .dl-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
-  .dl-pair .btn{width:100%;height:100%;padding-left:10px;padding-right:10px}
+  .dl-pair .btn{width:100%;height:100%;padding-left:10px;padding-right:10px;font-size:16px;line-height:1.3}
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .actions .btn{width:100%}
   @media (max-width:420px){.actions{grid-template-columns:1fr}}
@@ -100,7 +100,7 @@
 <body>
 <main class="wrap">
   <h1>粘贴链接，直接下载</h1>
-  <p class="lead">支持 <strong>TikTok、Instagram、抖音、YouTube</strong> 和文件直链。TikTok 粘贴后两个选项并列：<strong>「有声原画下载」</strong>本页直接下带声音的原画质，<strong>「无声高清下载」</strong>保留原来的无声高清档，按需选。其他平台去备用站时，写着 <strong>merged / with audio</strong> 的是有声档，写着 <strong>video-only、no audio、NO MERGE</strong> 的是无声档，两个版本都保留。</p>
+  <p class="lead">支持 <strong>TikTok、Instagram、抖音、YouTube</strong> 和文件直链。TikTok 粘贴后两个选项并列：<strong>「有声原画下载」</strong>本页直接下带声音的原画质，<strong>「无声高清下载」</strong>保留原来的无声高清档。Instagram 粘贴后同样两个并列：<strong>「IG 有声原画下载」</strong>去 SavePanda 的 IG 专用页，由它在服务器上把分开的视频和声音合并（不是本页直接生成），<strong>「IG 无声/图片下载」</strong>保留原方式。YouTube 去备用站时，写着 <strong>merged / with audio</strong> 的是有声档，写着 <strong>video-only、no audio、NO MERGE</strong> 的是无声档，两个版本都保留。</p>
 
   <section class="card" aria-labelledby="paste-h">
     <label class="field-label" id="paste-h" for="url-input">链接，或整段分享文案（也可以不粘，直接点下面链接）</label>
@@ -122,28 +122,28 @@
 
   <section class="card" id="links-card" aria-labelledby="links-h">
     <h2 id="links-h">备用下载站（浏览器打开）</h2>
-    <p class="links-sub">TikTok 上面两个选项并列：<strong>「有声原画下载」</strong>和保留的<strong>「无声高清下载」</strong>，下面三个备用站保留。上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴下载。一个卡住就换下一个，别等。</p>
-    <div class="sound-tip"><strong>有声、无声两个版本都保留。</strong>SavePanda 的 HD 1920p 档写着 <strong>INSTANT · NO MERGE</strong>，<strong>AUDIO MUSIC ONLY</strong> 在下面分开，所以那档是无声高清版，原样保留可选；想要带声音的原画质，就点上面的<strong>「有声原画下载」</strong>。IG / YouTube 去备用站时同理：merged / with audio 是有声档，video-only / no audio / NO MERGE 是无声档，按需选。</div>
+    <p class="links-sub">TikTok 和 Instagram 上面都是有声、无声两个选项并列，下面备用站保留。上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴下载。一个卡住就换下一个，别等。</p>
+    <div class="sound-tip"><strong>有声、无声两个版本都保留。</strong>SavePanda 的 HD 1920p 档写着 <strong>INSTANT · NO MERGE</strong>，<strong>AUDIO MUSIC ONLY</strong> 在下面分开，所以那档是无声高清版，原样保留可选；TikTok 想要带声音的原画质，就点上面的<strong>「有声原画下载」</strong>。IG 不一样：HD Reel 的视频和声音本来分开，<strong>「IG 有声原画下载」</strong>去的是 SavePanda 的 Instagram Reels Downloader 专用页，由它在服务器上合并成有声原画，不是本页直接生成，也不是去它首页。YouTube 去备用站时 merged / with audio 是有声档，video-only / no audio / NO MERGE 是无声档，按需选。</div>
     <a class="site" href="https://www.savepanda.io/" target="_blank" rel="noopener">
       <span class="site-main"><span class="site-name">SavePanda<span class="tag">TikTok HD 无声 · 保留</span></span>
-      <span class="site-desc">Instagram / YouTube 备用；TikTok 的 HD 1920p 写着 NO MERGE、声音分开，是无声高清档，保留可选，要声音用上面「有声原画下载」</span></span>
+      <span class="site-desc">YouTube 备用；TikTok 的 HD 1920p 写着 NO MERGE、声音分开，是无声高清档，保留可选。TikTok 要声音用上面「有声原画下载」，IG 要声音用下面 IG Reels 专用页，别在这首页找</span></span>
       <span class="site-url">savepanda.io</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
-    <a class="site" href="https://saveig.in/savefrom/" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SaveIG<span class="tag">有声 / 无声看标注</span></span>
-      <span class="site-desc">Instagram / YouTube 备用，免登录；merged / with audio 是有声档，1080p / 2160p 若写 video-only / no audio 是无声档，两个版本都保留</span></span>
-      <span class="site-url">saveig.in/savefrom</span><span class="site-arrow" aria-hidden="true">›</span>
+    <a class="site" href="https://www.savepanda.io/instagram-reels-downloader" target="_blank" rel="noopener">
+      <span class="site-main"><span class="site-name">SavePanda · IG Reels<span class="tag">IG 有声原画</span></span>
+      <span class="site-desc">Instagram 专用页：HD Reel 的视频和声音本来分开，站方在服务器上合并成有声原画；点它自动复制干净链接，过去粘贴下载。这是有声档经它服务器合并，不是本页直接生成</span></span>
+      <span class="site-url">savepanda.io/instagram-reels-downloader</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <a class="site" href="https://www.saveanything.app/" target="_blank" rel="noopener">
       <span class="site-main"><span class="site-name">SaveAnything<span class="tag">有声 / 无声看标注</span></span>
-      <span class="site-desc">Instagram（含图文帖逐张选）备用，无 YouTube，免登录；MP4 merged / with audio 是有声档，NO MERGE 是无声档，两个版本都保留</span></span>
+      <span class="site-desc">IG 无声版 / 图片 / 图文帖（逐张选）走这里，保留原方式；无 YouTube，免登录。IG 要有声原画用上面 SavePanda 的 IG Reels 专用页</span></span>
       <span class="site-url">saveanything.app</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <p class="links-note">抖音没有靠谱的网页下载站，回抖音 App 点「分享 → 保存本地」（作者允许保存时才有，可能带水印）。</p>
     <p class="status" id="links-status" role="status" aria-live="polite"></p>
   </section>
 
-  <p class="foot">TikTok 有声原画链接由公开接口 tikwm 即时解析（链接会发给该接口，直链短效、拿到请立刻下载）；备用站画质以站内选项为准，video-only / no audio / NO MERGE 是无声档，与有声档并列保留、按需选。私密内容下不了。封面预览会把链接发给公开接口 microlink 取图。只下载你有权保存的内容，转发前先取得作者授权。</p>
+  <p class="foot">TikTok 有声原画链接由公开接口 tikwm 即时解析（链接会发给该接口，直链短效、拿到请立刻下载）；IG 没有这种本页直下接口，IG 有声原画是经 SavePanda 的 IG 专用页在其服务器上合并的，不是本页直接生成；备用站画质以站内选项为准，video-only / no audio / NO MERGE 是无声档，与有声档并列保留、按需选。私密内容下不了。封面预览会把链接发给公开接口 microlink 取图。只下载你有权保存的内容，转发前先取得作者授权。</p>
 </main>
 
 <script>
@@ -332,6 +332,11 @@
       html += '<div class="dl-pair"><div id="tiktok-dl-slot"></div>' +
         '<a class="btn ghost big" id="tiktok-silent" href="https://www.savepanda.io/" target="_blank" rel="noopener">无声高清下载</a></div>';
       html += '<p class="note" id="tiktok-dl-note">有声原画正在解析；旁边的无声高清下载保留不变，现在就能点。</p>';
+    } else if(info.platform === "instagram"){
+      html += '<div class="dl-pair">' +
+        '<a class="btn primary big" id="ig-sound" href="https://www.savepanda.io/instagram-reels-downloader" target="_blank" rel="noopener">IG 有声原画下载</a>' +
+        '<a class="btn ghost big" id="ig-silent" href="https://www.saveanything.app/" target="_blank" rel="noopener">IG 无声/图片下载</a></div>';
+      html += '<p class="note" id="ig-dl-note">左边点一下会自动复制干净链接，并打开 SavePanda 的 Instagram Reels Downloader 专用页（不是它首页），过去粘贴即可：IG 的 HD Reel 视频和声音本来分开，由它在服务器上合并成有声原画——IG 没有 TikTok 那种本页直下接口，所以有声档不是本页直接生成的。右边保留原方式，去 SaveAnything 下无声版、图片或图文帖。</p>';
     } else {
       html += '<p class="note" style="text-align:left;margin-top:0">已识别。去下面备用站下载——干净链接会自动复制，过去粘贴后，写着 <strong>merged / with audio</strong> 的是有声档，写着 <strong>video-only / no audio / NO MERGE</strong> 的 1080p / 4K 档是无声档，两个版本都保留、按需选。</p>';
     }
@@ -360,6 +365,22 @@
         setStatus("已复制干净链接，到 SavePanda 粘贴后选 HD 无声高清档。", "ok");
       });
       resolveTikTok(info, token);
+    }
+    if(info.platform === "instagram"){
+      var igSound = document.getElementById("ig-sound");
+      if(igSound) igSound.addEventListener("click", function(){
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(info.clean).catch(function(){});
+        }
+        setStatus("已复制干净链接，到 SavePanda 的 IG Reels 专用页粘贴，选它服务器合并的有声原画档。", "ok");
+      });
+      var igSilent = document.getElementById("ig-silent");
+      if(igSilent) igSilent.addEventListener("click", function(){
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(info.clean).catch(function(){});
+        }
+        setStatus("已复制干净链接，到 SaveAnything 粘贴下无声版、图片或图文帖。", "ok");
+      });
     }
 
     /* instant cover where the URL alone gives one */
@@ -485,7 +506,9 @@
       }
       setStatus(info.platform === "tiktok"
         ? "已识别 TikTok，下面两个选项并列：「有声原画下载」带声音，「无声高清下载」保留无声档。"
-        : info.platform === "douyin"
+        : info.platform === "instagram"
+          ? "已识别 Instagram，下面两个选项并列：「IG 有声原画下载」去 SavePanda IG 专用页服务器合并，「IG 无声/图片下载」保留原方式。"
+          : info.platform === "douyin"
           ? "已识别抖音链接，点下面红色按钮回抖音保存。"
           : info.platform === "file"
             ? "已识别文件直链，点下面红色按钮直接下。"
