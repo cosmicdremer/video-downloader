@@ -30,11 +30,11 @@
   button,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
   a{color:inherit}
-  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 28px}
   h1{font-size:clamp(23px,5.5vw,30px);line-height:1.25;margin:4px 0 6px;letter-spacing:-.01em}
   .lead{margin:0 0 16px;color:var(--muted);font-size:14.5px}
   .lead strong{color:var(--ink)}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
   label.field-label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
   textarea{
     width:100%;min-height:64px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;
@@ -97,7 +97,11 @@
   .sound-tip strong{color:var(--ink)}
   .tag{display:inline-block;vertical-align:2px;margin-left:7px;font-size:12px;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:1px 8px}
   .tag.warn{color:var(--accent);border-color:var(--accent)}
-  .foot{margin-top:18px;font-size:12.5px;color:var(--muted)}
+  .group-title{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--muted);margin:14px 0 0}
+  .group-title:first-of-type{margin-top:6px}
+  .route-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 2px;border-top:1px solid var(--line);text-decoration:none}
+  a.route-row:active{background:var(--surface2)}
+  .foot{margin-top:14px;font-size:12.5px;color:var(--muted)}
   .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
   @keyframes sp{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}.btn:active{transform:none}}
@@ -106,11 +110,11 @@
 <body>
 <main class="wrap">
   <h1>粘贴链接，直接下载</h1>
-  <p class="lead">支持 <strong>TikTok、Instagram、抖音、YouTube</strong> 和文件直链。TikTok 粘贴后两个选项并列：<strong>「有声原画下载」</strong>本页直接下带声音的原画质，<strong>「无声高清下载」</strong>保留原来的无声高清档。Instagram 粘贴后同样两个并列：<strong>「IG 有声原画下载」</strong>去 SavePanda 的 IG 专用页，由它在服务器上把分开的视频和声音合并（不是本页直接生成），<strong>「IG 无声/图片下载」</strong>保留原方式。YouTube 粘贴后直接列出 <strong>原画质（最高档）、2160p 4K 超清、1440p 2K、1080p 高清</strong> 四个档位，全部标注<strong>「有声已合并」</strong>，不降画质；点档位会复制干净链接并打开 SavePanda 的 YouTube 专用页，过去粘贴后选对应档位。原画质就是原视频的最高档，有就下那个。</p>
+  <p class="lead"><strong>IG</strong> 用手机捷径 · <strong>TikTok</strong> 本页直下有声原画 · <strong>YouTube</strong> 跳站选有声档 · <strong>抖音</strong> 回 App 保存。粘贴链接会自动识别平台。</p>
 
   <section class="card" aria-labelledby="paste-h">
-    <label class="field-label" id="paste-h" for="url-input">链接，或整段分享文案（也可以不粘，直接点下面链接）</label>
-    <textarea id="url-input" rows="2" placeholder="把链接粘到这里，会先帮你去掉跟踪参数" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <label class="field-label" id="paste-h" for="url-input">链接或整段分享文案</label>
+    <textarea id="url-input" rows="2" placeholder="粘贴到这里，自动去掉跟踪参数" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
     <div class="row">
       <button class="btn primary grow" id="paste-go-btn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
@@ -127,34 +131,53 @@
   </section>
 
   <section class="card" id="links-card" aria-labelledby="links-h">
-    <h2 id="links-h">备用下载站（浏览器打开）</h2>
-    <p class="links-sub">TikTok 和 Instagram 上面都是有声、无声两个选项并列；YouTube 上面直接列原画质（最高档）、2160p 4K 超清、1440p 2K、1080p 高清，全部有声已合并，不降画质。上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴下载。一个卡住就换下一个，别等。</p>
-    <div class="sound-tip"><strong>有声、无声两个版本都保留。</strong>SavePanda 的 HD 1920p 档写着 <strong>INSTANT · NO MERGE</strong>，<strong>AUDIO MUSIC ONLY</strong> 在下面分开，所以那档是无声高清版，原样保留可选；TikTok 想要带声音的原画质，就点上面的<strong>「有声原画下载」</strong>。IG 不一样：HD Reel 的视频和声音本来分开，<strong>「IG 有声原画下载」</strong>去的是 SavePanda 的 Instagram Reels Downloader 专用页，由它在服务器上合并成有声原画，不是本页直接生成，也不是去它首页。YouTube 走 SavePanda 的 YouTube 专用页，只留原画质（最高档）、2160p 4K、1440p 2K、1080p 有声已合并档，不降画质；原画质就是原视频的最高档，有就下那个。1080p 以上是视频和声音分开、由站方服务器合并，需要等一会儿。SaveAnything 不支持 YouTube，已不作为 YouTube 下载选项。</div>
-    <a class="site" href="https://www.savepanda.io/" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SavePanda<span class="tag">TikTok HD 无声 · 保留</span></span>
-      <span class="site-desc">TikTok 的 HD 1920p 写着 NO MERGE、声音分开，是无声高清档，保留可选。TikTok 要声音用上面「有声原画下载」，IG 要声音用下面 IG Reels 专用页，YouTube 用下面 YouTube 专用页，别在这首页找</span></span>
-      <span class="site-url">savepanda.io</span><span class="site-arrow" aria-hidden="true">›</span>
+    <h2 id="links-h">按平台走</h2>
+    <p class="links-sub">上面粘贴过链接时，点跳站的路会自动复制干净链接，过去粘贴即可。</p>
+
+    <h3 class="group-title">Instagram</h3>
+    <a class="site" href="https://routinehub.co/shortcut/5195/" target="_blank" rel="noopener">
+      <span class="site-main"><span class="site-name">Instagram Media Saver 捷径<span class="tag">主路 · 长期</span></span>
+      <span class="site-desc">手机上用：在 IG 点分享 → 选这个捷径。需装 Scriptable 并在其中登录 IG。<strong>普通画质直接下，快</strong>；高清 1080p / 1440p 要 a-Shell Mini 在手机上转码，约 0.09 倍速，<strong>很慢</strong>，赶时间别选高清</span></span>
+      <span class="site-url">routinehub.co/shortcut/5195</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
-    <a class="site" href="https://www.savepanda.io/instagram-reels-downloader" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SavePanda · IG Reels<span class="tag">IG 有声原画</span></span>
-      <span class="site-desc">Instagram 专用页：HD Reel 的视频和声音本来分开，站方在服务器上合并成有声原画；点它自动复制干净链接，过去粘贴下载。这是有声档经它服务器合并，不是本页直接生成</span></span>
-      <span class="site-url">savepanda.io/instagram-reels-downloader</span><span class="site-arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="site" href="https://www.savepanda.io/youtube-downloader" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SavePanda · YouTube<span class="tag">原画质 / 4K / 1080p 有声</span></span>
-      <span class="site-desc">YouTube 专用页：原画质（最高档）、2160p 4K 超清、1440p 2K、1080p 高清，全部有声已合并，不降画质；点它自动复制干净链接，过去粘贴后选对应档位。原画质就是原视频的最高档，有就下那个；1080p 以上视频和声音分开，由站方在服务器上合并，需要等一会儿</span></span>
-      <span class="site-url">savepanda.io/youtube-downloader</span><span class="site-arrow" aria-hidden="true">›</span>
+    <a class="site" href="https://grabfy.com/" target="_blank" rel="noopener">
+      <span class="site-main"><span class="site-name">Grabfy<span class="tag warn">只救急 · 免费 1 次</span></span>
+      <span class="site-desc">跳站粘贴下载；免费只有 1 次，之后要买 Pass，不作常规路</span></span>
+      <span class="site-url">grabfy.com</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <a class="site" href="https://www.saveanything.app/" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SaveAnything<span class="tag warn">不支持 YouTube</span></span>
-      <span class="site-desc">只用于 IG 无声版 / 图片 / 图文帖（逐张选），保留原方式，免登录。它不支持 YouTube，已删掉它作为 YouTube 下载选项；YouTube 用上面 SavePanda 的 YouTube 专用页，IG 要有声原画用 SavePanda 的 IG Reels 专用页</span></span>
+      <span class="site-main"><span class="site-name">SaveAnything<span class="tag">无声 / 图片备用</span></span>
+      <span class="site-desc">跳站粘贴：IG 无声版、图片、图文帖（逐张选），免登录</span></span>
       <span class="site-url">saveanything.app</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
-    <p class="links-note">抖音没有靠谱的网页下载站，回抖音 App 点「分享 → 保存本地」（作者允许保存时才有，可能带水印）。</p>
+
+    <h3 class="group-title">TikTok</h3>
+    <div class="route-row">
+      <span class="site-main"><span class="site-name">有声原画<span class="tag">本页直下 · 快</span></span>
+      <span class="site-desc">把 TikTok 链接粘到上面，点「有声原画下载」，不用跳站</span></span>
+    </div>
+    <a class="site" href="https://www.savepanda.io/" target="_blank" rel="noopener">
+      <span class="site-main"><span class="site-name">SavePanda<span class="tag">无声高清备用</span></span>
+      <span class="site-desc">跳站粘贴，选 HD 档（NO MERGE，是无声版）；要声音走上面本页直下</span></span>
+      <span class="site-url">savepanda.io</span><span class="site-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <h3 class="group-title">YouTube</h3>
+    <a class="site" href="https://www.savepanda.io/youtube-downloader" target="_blank" rel="noopener">
+      <span class="site-main"><span class="site-name">SavePanda · YouTube<span class="tag">跳站 · 有声已合并</span></span>
+      <span class="site-desc">只选这四档：原画质（最高档）、2160p 4K、1440p 2K、1080p，全部有声已合并；1080p 以上由站方服务器合并，要等一会儿</span></span>
+      <span class="site-url">savepanda.io/youtube-downloader</span><span class="site-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <h3 class="group-title">抖音</h3>
+    <div class="route-row">
+      <span class="site-main"><span class="site-name">回抖音 App 保存</span>
+      <span class="site-desc">分享 → 保存本地（作者允许时才有，可能带水印），没有靠谱的网页站</span></span>
+    </div>
     <p class="status" id="links-status" role="status" aria-live="polite"></p>
   </section>
 
-  <p class="foot">TikTok 有声原画链接由公开接口 tikwm 即时解析（链接会发给该接口，直链短效、拿到请立刻下载）；IG 没有这种本页直下接口，IG 有声原画是经 SavePanda 的 IG 专用页在其服务器上合并的，不是本页直接生成；YouTube 只留原画质（最高档）、2160p 4K 超清、1440p 2K、1080p 高清，均经 SavePanda 的 YouTube 专用页有声合并、不降画质；原画质就是原视频的最高档，有就下那个，1080p 以上视频和声音分开、由站方服务器合并，需要等一会儿；SaveAnything 不支持 YouTube，已不作为 YouTube 选项。其他备用站画质以站内选项为准，video-only / no audio / NO MERGE 是无声档，与有声档并列保留、按需选。私密内容下不了。封面预览会把链接发给公开接口 microlink 取图。只下载你有权保存的内容，转发前先取得作者授权。</p>
+  <p class="foot">已撤掉实测坏路：SavePanda 的 IG 页（慢、下载成 68 字节空文件），IG 改走上面捷径。TikTok 有声直链由 tikwm 即时解析、短效，拿到立刻下；封面预览经 microlink 取图。私密内容下不了；只下你有权保存的内容，转发前先取得作者授权。</p>
 </main>
 
 <script>
@@ -295,7 +318,7 @@
     var note = document.getElementById("tiktok-dl-note");
     if(!slot) return;
     slot.innerHTML = '<button class="btn primary big" type="button" disabled><span class="spin"></span> 正在取有声链接…</button>';
-    if(note) note.textContent = "有声原画正在解析；旁边的无声高清下载保留不变，现在就能点。";
+    if(note) note.textContent = "有声原画解析中；右边无声高清现在就能点。";
     fetch("https://www.tikwm.com/api/?url=" + encodeURIComponent(info.raw), {cache:"no-store"})
       .then(function(r){
         if(!r.ok) throw new Error("http " + r.status);
@@ -341,12 +364,13 @@
     } else if(info.platform === "tiktok"){
       html += '<div class="dl-pair"><div id="tiktok-dl-slot"></div>' +
         '<a class="btn ghost big" id="tiktok-silent" href="https://www.savepanda.io/" target="_blank" rel="noopener">无声高清下载</a></div>';
-      html += '<p class="note" id="tiktok-dl-note">有声原画正在解析；旁边的无声高清下载保留不变，现在就能点。</p>';
+      html += '<p class="note" id="tiktok-dl-note">有声原画解析中；右边无声高清现在就能点。</p>';
     } else if(info.platform === "instagram"){
-      html += '<div class="dl-pair">' +
-        '<a class="btn primary big" id="ig-sound" href="https://www.savepanda.io/instagram-reels-downloader" target="_blank" rel="noopener">IG 有声原画下载</a>' +
-        '<a class="btn ghost big" id="ig-silent" href="https://www.saveanything.app/" target="_blank" rel="noopener">IG 无声/图片下载</a></div>';
-      html += '<p class="note" id="ig-dl-note">左边点一下会自动复制干净链接，并打开 SavePanda 的 Instagram Reels Downloader 专用页（不是它首页），过去粘贴即可：IG 的 HD Reel 视频和声音本来分开，由它在服务器上合并成有声原画——IG 没有 TikTok 那种本页直下接口，所以有声档不是本页直接生成的。右边保留原方式，去 SaveAnything 下无声版、图片或图文帖。</p>';
+      html += '<a class="btn primary big" id="ig-shortcut" href="https://routinehub.co/shortcut/5195/" target="_blank" rel="noopener">IG 主路：Media Saver 捷径</a>';
+      html += '<p class="note" id="ig-dl-note">已装好就不用点上面：回 IG 点分享 → 选 Instagram Media Saver。需 Scriptable 并在其中登录 IG。<strong>普通画质直接下，快</strong>；高清 1080p / 1440p 要 a-Shell Mini 手机转码，约 0.09 倍速，很慢。</p>';
+      html += '<div class="actions">' +
+        '<a class="btn ghost" id="ig-silent" href="https://www.saveanything.app/" target="_blank" rel="noopener">无声/图片备用</a>' +
+        '<a class="btn ghost" id="ig-grabfy" href="https://grabfy.com/" target="_blank" rel="noopener">Grabfy 救急（免费1次）</a></div>';
     } else if(info.platform === "youtube"){
       html += '<p class="quality-title">选择画质（不降画质，全部有声已合并）</p>';
       html += '<div class="quality-grid">' +
@@ -355,7 +379,7 @@
         '<a class="btn ghost yt-quality" data-quality="1440p 2K" href="https://www.savepanda.io/youtube-downloader" target="_blank" rel="noopener"><span class="quality-name">1440p 2K</span><span class="quality-sound">有声已合并</span></a>' +
         '<a class="btn ghost yt-quality" data-quality="1080p 高清" href="https://www.savepanda.io/youtube-downloader" target="_blank" rel="noopener"><span class="quality-name">1080p 高清</span><span class="quality-sound">有声已合并</span></a>' +
         '</div>';
-      html += '<p class="note" id="yt-dl-note">点任意档位会自动复制干净链接，并打开 SavePanda 的 YouTube 专用页（不是它首页），过去粘贴后选对应档位。原画质就是原视频的最高档，有就下那个，不降画质；1080p 以上是视频和声音分开，由站方在服务器上合并成一个 MP4，需要等一会儿。</p>';
+      html += '<p class="note" id="yt-dl-note">点档位会自动复制链接并打开 SavePanda YouTube 页，过去粘贴选对应档。原画质是最高档，有就下那个；1080p 以上站方服务器合并，要等一会儿。</p>';
     } else {
       html += '<p class="note" style="text-align:left;margin-top:0">已识别。去下面备用站下载，干净链接会自动复制，过去粘贴即可。</p>';
     }
@@ -387,12 +411,12 @@
       resolveTikTok(info, token);
     }
     if(info.platform === "instagram"){
-      var igSound = document.getElementById("ig-sound");
-      if(igSound) igSound.addEventListener("click", function(){
+      var igGrabfy = document.getElementById("ig-grabfy");
+      if(igGrabfy) igGrabfy.addEventListener("click", function(){
         if(navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText(info.clean).catch(function(){});
         }
-        setStatus("已复制干净链接，到 SavePanda 的 IG Reels 专用页粘贴，选它服务器合并的有声原画档。", "ok");
+        setStatus("已复制干净链接，到 Grabfy 粘贴下载（免费只有 1 次，只救急）。", "ok");
       });
       var igSilent = document.getElementById("ig-silent");
       if(igSilent) igSilent.addEventListener("click", function(){
@@ -537,11 +561,11 @@
         return;
       }
       setStatus(info.platform === "tiktok"
-        ? "已识别 TikTok，下面两个选项并列：「有声原画下载」带声音，「无声高清下载」保留无声档。"
+        ? "已识别 TikTok：左边有声原画本页直下，右边无声高清备用。"
         : info.platform === "instagram"
-          ? "已识别 Instagram，下面两个选项并列：「IG 有声原画下载」去 SavePanda IG 专用页服务器合并，「IG 无声/图片下载」保留原方式。"
+          ? "已识别 Instagram：主路是手机捷径，普通画质快、高清转码慢。"
           : info.platform === "youtube"
-            ? "已识别 YouTube，下面直接选画质：原画质（最高档）、2160p 4K 超清、1440p 2K、1080p 高清，全部有声已合并，不降画质。"
+            ? "已识别 YouTube：选原画质 / 2160p / 1440p / 1080p，全部有声已合并。"
           : info.platform === "douyin"
           ? "已识别抖音链接，点下面红色按钮回抖音保存。"
           : info.platform === "file"
