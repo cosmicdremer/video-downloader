@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>视频下载工具</title>
+<style>
+  :root{
+    --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --ink:#15171c; --muted:#5c6270;
+    --line:#dde0e7; --accent:#d92d20; --accent-ink:#ffffff; --ok:#067647;
+    --ig:#c13584; --dy:#111111; --yt:#ff0000; --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1115; --surface:#191c22; --surface2:#22262f; --ink:#f2f3f5; --muted:#a6abb8;
+      --line:#2c313c; --accent:#ff5a4e; --accent-ink:#1a0b09; --ok:#32d583;
+      --dy:#f2f3f5; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.55; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:clamp(23px,5.5vw,30px);line-height:1.25;margin:4px 0 6px;letter-spacing:-.01em}
+  .lead{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+  .lead strong{color:var(--ink)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  label.field-label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+  textarea{
+    width:100%;min-height:64px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--bg);padding:12px 14px;font-size:15px;word-break:break-all;
+  }
+  textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;
+    padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
+    font-weight:600;font-size:15px;text-decoration:none;text-align:center;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.ghost{background:var(--surface2)}
+  .btn.big{width:100%;min-height:58px;font-size:17px;font-weight:700;border-radius:14px}
+  .btn[disabled]{opacity:.55;cursor:wait}
+  .btn svg{width:18px;height:18px;flex:none}
+  .grow{flex:1 1 200px}
+  .status{margin:12px 0 0;font-size:14px;min-height:22px}
+  .status:empty{margin:0;min-height:0}
+  .status.err{color:var(--accent);font-weight:600}
+  .status.ok{color:var(--ok);font-weight:600}
+
+  #result-card{margin-top:16px;display:none}
+  #result-card.show{display:block}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--surface2)}
+  .badge i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+  .badge.ig i{background:var(--ig)} .badge.yt i{background:var(--yt)} .badge.dy i{background:var(--dy)}
+  .result-title{font-size:16px;font-weight:700;line-height:1.4;margin:10px 0 2px;word-break:break-word}
+  .result-title:empty{display:none}
+  .clean-url{font-size:12.5px;color:var(--muted);word-break:break-all;margin:0 0 14px}
+  .cover{margin:0 0 14px;border-radius:12px;overflow:hidden;background:var(--surface2);border:1px solid var(--line)}
+  .cover img,.cover video{display:block;width:100%;max-height:340px;object-fit:contain;background:#000}
+  .note{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .actions .btn{width:100%}
+  @media (max-width:420px){.actions{grid-template-columns:1fr}}
+  #links-card{margin-top:16px}
+  #links-card h2{font-size:17px;margin:0 0 4px}
+  .links-sub{margin:0 0 6px;font-size:13.5px;color:var(--muted)}
+  .links-sub strong{color:var(--ink)}
+  .site{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:13px 2px;border-top:1px solid var(--line);text-decoration:none}
+  .site:active{background:var(--surface2)}
+  .site-main{flex:1 1 220px;min-width:0}
+  .site-name{font-weight:700;font-size:16px}
+  .site-desc{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+  .site-url{font-size:13px;font-weight:600;color:var(--accent);word-break:break-all}
+  .site-arrow{color:var(--muted);font-size:18px;flex:none}
+  .links-note{font-size:13px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+  .foot{margin-top:18px;font-size:12.5px;color:var(--muted)}
+  .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>粘贴链接，选下载站</h1>
+  <p class="lead">支持 <strong>Instagram、抖音、YouTube</strong> 和文件直链。不再自动跳转 cobalt（它总卡在 sunny.imput.net），下面链接区自己点、去浏览器操作，哪个站顺用哪个。</p>
+
+  <section class="card" aria-labelledby="paste-h">
+    <label class="field-label" id="paste-h" for="url-input">链接，或整段分享文案（也可以不粘，直接点下面链接）</label>
+    <textarea id="url-input" rows="2" placeholder="把链接粘到这里，会先帮你去掉跟踪参数" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="btn primary grow" id="paste-go-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+        粘贴剪贴板链接
+      </button>
+      <button class="btn ghost" id="clear-btn" type="button">清空</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="result-card" aria-labelledby="result-h">
+    <h2 id="result-h" hidden>识别结果</h2>
+    <div id="result"></div>
+  </section>
+
+  <section class="card" id="links-card" aria-labelledby="links-h">
+    <h2 id="links-h">下载站链接（浏览器打开）</h2>
+    <p class="links-sub">上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴、选最高画质下载。一个卡住就换下一个，别等。</p>
+    <a class="site" href="https://www.savepanda.io/" target="_blank" rel="noopener">
+      <span class="site-main"><span class="site-name">SavePanda</span>
+      <span class="site-desc">Instagram / YouTube / TikTok，称最高 4K、无水印、免登录</span></span>
+      <span class="site-url">savepanda.io</span><span class="site-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="site" href="https://saveig.in/savefrom/" target="_blank" rel="noopener">
+      <span class="site-main"><span class="site-name">SaveIG</span>
+      <span class="site-desc">Instagram / YouTube（称最高 2160p）/ TikTok，免登录</span></span>
+      <span class="site-url">saveig.in/savefrom</span><span class="site-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="site" href="https://www.saveanything.app/" target="_blank" rel="noopener">
+      <span class="site-main"><span class="site-name">SaveAnything</span>
+      <span class="site-desc">Instagram（含图文帖逐张选）/ TikTok，无 YouTube，免登录</span></span>
+      <span class="site-url">saveanything.app</span><span class="site-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="site" id="cobalt-link" href="https://cobalt.tools/" target="_blank" rel="noopener">
+      <span class="site-main"><span class="site-name">cobalt</span>
+      <span class="site-desc">Instagram / TikTok 等（主站已停 YouTube）；卡在 sunny.imput.net 就换上面三个</span></span>
+      <span class="site-url">cobalt.tools</span><span class="site-arrow" aria-hidden="true">›</span>
+    </a>
+    <p class="links-note">抖音没有靠谱的网页下载站，回抖音 App 点「分享 → 保存本地」（作者允许保存时才有，可能带水印）。</p>
+    <p class="status" id="links-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <p class="foot">上面四个是第三方免费站，画质以站内选项为准（源是 4K 才有 4K，IG 上限约 1080p）；私密内容下不了。封面预览会把链接发给公开接口 microlink 取图。只下载你有权保存的内容，转发前先取得作者授权。</p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var input = document.getElementById("url-input");
+  var statusEl = document.getElementById("status");
+  var resultCard = document.getElementById("result-card");
+  var resultEl = document.getElementById("result");
+  var token = 0;          /* guards background cover fetch against stale links */
+  var currentClean = "";
+
+  function setStatus(msg, kind){
+    statusEl.textContent = msg || "";
+    statusEl.className = "status" + (kind ? " " + kind : "");
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ---- extract + classify (pure local, instant) ---- */
+  function extractUrl(text){
+    if(!text) return null;
+    var m = text.match(/https?:\/\/[^\s<>"'，。；、）】]+/i);
+    if(m) return m[0].replace(/[.,;!?]+$/,"");
+    var bare = text.match(/(?:www\.)?(?:instagram\.com|douyin\.com|v\.douyin\.com|youtube\.com|youtu\.be|tiktok\.com)\/[^\s<>"'，。；、）】]+/i);
+    if(bare) return "https://" + bare[0].replace(/[.,;!?]+$/,"");
+    return null;
+  }
+
+  function classify(raw){
+    var u;
+    try{ u = new URL(raw); }catch(e){ return null; }
+    var host = u.hostname.replace(/^www\.|^m\./,"").toLowerCase();
+    var path = u.pathname;
+    var info = {raw:raw, platform:"other", label:"网页链接", type:"链接", id:"", clean:raw, badge:""};
+
+    if(/\.(mp4|mov|webm|m4v|jpg|jpeg|png|webp|gif)$/i.test(path)){
+      info.platform = "file";
+      info.type = /\.(mp4|mov|webm|m4v)$/i.test(path) ? "视频直链" : "图片直链";
+      info.label = info.type;
+      info.id = decodeURIComponent(path.split("/").pop() || "media");
+      return info;
+    }
+    if(host === "youtube.com" || host === "youtu.be" || host === "youtube-nocookie.com"){
+      var id = "";
+      if(host === "youtu.be") id = path.split("/")[1] || "";
+      else if(path.indexOf("/shorts/") === 0) id = path.split("/")[2] || "";
+      else if(path.indexOf("/live/") === 0) id = path.split("/")[2] || "";
+      else if(path.indexOf("/embed/") === 0) id = path.split("/")[2] || "";
+      else id = u.searchParams.get("v") || "";
+      info.platform = "youtube"; info.label = "YouTube"; info.badge = "yt"; info.id = id;
+      info.type = path.indexOf("/shorts/") === 0 ? "Shorts 短视频" : "视频";
+      info.clean = id ? ("https://www.youtube.com/watch?v=" + id) : raw;
+      return info;
+    }
+    if(host === "instagram.com"){
+      var parts = path.split("/").filter(Boolean);
+      var kind = "", code = "";
+      for(var i=0;i<parts.length;i++){
+        if(["reel","reels","p","tv"].indexOf(parts[i]) >= 0){ kind = parts[i]; code = parts[i+1] || ""; break; }
+      }
+      info.platform = "instagram"; info.label = "Instagram"; info.badge = "ig"; info.id = code;
+      info.type = (kind === "p") ? "图片 / 图文帖" : (kind === "tv" ? "IGTV 视频" : "Reels 视频");
+      if(code) info.clean = "https://www.instagram.com/" + (kind === "reels" ? "reel" : kind) + "/" + code + "/";
+      return info;
+    }
+    if(host === "douyin.com" || host === "v.douyin.com" || host === "iesdouyin.com"){
+      var dm = path.match(/\/video\/(\d+)/) || path.match(/\/note\/(\d+)/);
+      info.platform = "douyin"; info.label = "抖音"; info.badge = "dy";
+      info.id = dm ? dm[1] : "";
+      info.type = path.indexOf("/note/") >= 0 ? "图文作品" : "视频作品";
+      if(info.id) info.clean = "https://www.douyin.com/video/" + info.id;
+      return info;
+    }
+    if(host === "tiktok.com" || host === "vm.tiktok.com" || host === "vt.tiktok.com"){
+      info.platform = "tiktok"; info.label = "TikTok"; info.badge = "dy"; info.type = "视频";
+      return info;
+    }
+    return info;
+  }
+
+  /* No auto-jump anywhere: the links card is operated by hand in the
+     browser. cobalt is just one of four sites there; its link carries the
+     clean URL as a prefill when one is known. */
+  var cobaltLink = document.getElementById("cobalt-link");
+  var linksStatus = document.getElementById("links-status");
+  function updateCobaltLink(){
+    cobaltLink.href = currentClean ? ("https://cobalt.tools/#" + currentClean)
+                                   : "https://cobalt.tools/";
+  }
+
+  /* ---- download helpers ---- */
+  function saveBlob(blob, filename){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  function downloadUrl(url, filename, btn){
+    var old = btn ? btn.innerHTML : "";
+    if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 下载中…'; }
+    fetch(url).then(function(r){
+      if(!r.ok) throw new Error("http " + r.status);
+      return r.blob();
+    }).then(function(blob){
+      saveBlob(blob, filename);
+      setStatus("已开始下载：" + filename + "（iPhone 若弹出预览，长按存到照片）", "ok");
+    }).catch(function(){
+      window.open(url, "_blank", "noopener");
+      setStatus("浏览器拦住了直接下载，已在新标签打开原图，长按即可保存。", "ok");
+    }).then(function(){
+      if(btn){ btn.disabled = false; btn.innerHTML = old; }
+    });
+  }
+  function copyText(text, btn){
+    function done(){
+      if(btn){ var o = btn.textContent; btn.textContent = "已复制 ✓"; setTimeout(function(){ btn.textContent = o; }, 1600); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ setStatus("复制失败，请长按链接手动复制。", "err"); }
+      ta.remove();
+    }
+  }
+
+  /* ---- render: buttons first, cover later (never blocks) ---- */
+  function render(info){
+    var html = "";
+    html += '<span class="badge ' + info.badge + '"><i></i>' + esc(info.label) + " · " + esc(info.type) + "</span>";
+    html += '<p class="result-title" id="result-title"></p>';
+    html += '<p class="clean-url">' + esc(info.clean) + "</p>";
+    html += '<div id="cover-slot"></div>';
+
+    if(info.platform === "file"){
+      html += '<button class="btn primary big" type="button" id="dl-file">立即下载原文件</button>';
+      html += '<p class="note">直链文件，本页直接下，不压缩。</p>';
+    } else if(info.platform === "douyin"){
+      html += '<a class="btn primary big" href="' + esc(info.clean) + '" target="_blank" rel="noopener">打开抖音原帖保存</a>';
+      html += '<p class="note">进抖音后点「分享 → 保存本地」（作者允许保存时才有此按钮，可能带水印）。</p>';
+    } else {
+      html += '<p class="note" style="text-align:left;margin-top:0">已识别。去下面「下载站链接」点任意一个站——干净链接会自动复制，过去粘贴、选最高画质下载。</p>';
+    }
+
+    html += '<div class="actions">';
+    html += '<a class="btn" href="' + esc(info.clean) + '" target="_blank" rel="noopener">打开原帖</a>';
+    html += '<button class="btn" type="button" id="copy-clean">复制干净链接</button>';
+    html += '<span id="cover-btn-slot" style="display:contents"></span>';
+    html += "</div>";
+    resultEl.innerHTML = html;
+    resultCard.classList.add("show");
+
+    document.getElementById("copy-clean").addEventListener("click", function(){
+      copyText(info.clean, this);
+    });
+    var dlFile = document.getElementById("dl-file");
+    if(dlFile) dlFile.addEventListener("click", function(){
+      downloadUrl(info.raw, info.id || "media", dlFile);
+    });
+
+    /* instant cover where the URL alone gives one */
+    if(info.platform === "youtube" && info.id){
+      showCover(info, "https://i.ytimg.com/vi/" + info.id + "/maxresdefault.jpg",
+                "https://i.ytimg.com/vi/" + info.id + "/hqdefault.jpg");
+    } else if(info.platform === "file" && /\.(jpg|jpeg|png|webp|gif)$/i.test(info.raw)){
+      showCover(info, info.raw, "");
+    } else if(info.platform === "file" && /\.(mp4|mov|webm|m4v)$/i.test(info.raw)){
+      document.getElementById("cover-slot").innerHTML =
+        '<figure class="cover"><video controls playsinline preload="metadata" src="' + esc(info.raw) + '"></video></figure>';
+    } else {
+      fetchCoverInBackground(info);
+    }
+  }
+
+  function showCover(info, cover, fallbackCover){
+    var slot = document.getElementById("cover-slot");
+    if(!slot) return;
+    slot.innerHTML = '<figure class="cover"><img id="cover-img" src="' + esc(cover) + '" alt="封面图"></figure>';
+    var img = document.getElementById("cover-img");
+    if(fallbackCover){
+      img.addEventListener("error", function(){ img.src = fallbackCover; }, {once:true});
+    }
+    var btnSlot = document.getElementById("cover-btn-slot");
+    if(btnSlot && info.platform !== "file"){
+      btnSlot.innerHTML = '<button class="btn" type="button" id="dl-cover">下载封面图</button>';
+      document.getElementById("dl-cover").addEventListener("click", function(){
+        var name = info.platform + "-" + (info.id || "cover") + "-cover.jpg";
+        if(fallbackCover){
+          var btn = this;
+          fetch(cover).then(function(r){
+            if(!r.ok) throw new Error("no maxres");
+            return r.blob();
+          }).then(function(b){ saveBlob(b, name); setStatus("已开始下载最高清封面：" + name, "ok"); })
+          .catch(function(){ downloadUrl(fallbackCover, name, btn); });
+        } else {
+          downloadUrl(cover, name, this);
+        }
+      });
+    }
+  }
+
+  /* cover/title only, in the background — buttons above never wait for this */
+  function fetchCoverInBackground(info){
+    var my = token;
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+    fetch("https://api.microlink.io/?url=" + encodeURIComponent(info.clean),
+          ctrl ? {signal: ctrl.signal} : {})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(timer) clearTimeout(timer);
+        if(my !== token || !j || j.status !== "success" || !j.data) return;
+        if(j.data.title){
+          var t = document.getElementById("result-title");
+          if(t) t.textContent = j.data.title;
+        }
+        if(j.data.image && j.data.image.url) showCover(info, j.data.image.url, "");
+      })
+      .catch(function(){ if(timer) clearTimeout(timer); });
+  }
+
+  /* ---- instant parse on paste / type ---- */
+  function parseNow(){
+    var raw = extractUrl(input.value.trim());
+    if(!raw){
+      token++; currentClean = "";
+      updateCobaltLink();
+      resultCard.classList.remove("show");
+      resultEl.innerHTML = "";
+      return null;
+    }
+    var info = classify(raw);
+    if(!info) return null;
+    if(info.clean === currentClean) return info;   /* already showing */
+    currentClean = info.clean;
+    updateCobaltLink();
+    token++;
+    setStatus("");
+    render(info);
+    return info;
+  }
+
+  var debounce = null;
+  input.addEventListener("input", function(){
+    clearTimeout(debounce);
+    debounce = setTimeout(parseNow, 120);
+  });
+  input.addEventListener("paste", function(){
+    setTimeout(function(){
+      var info = parseNow();
+      if(info) resultCard.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }, 0);
+  });
+
+  document.getElementById("clear-btn").addEventListener("click", function(){
+    input.value = "";
+    parseNow();
+    setStatus("");
+    input.focus();
+  });
+
+  /* one tap: read clipboard -> show the clean link; downloading happens
+     by hand in the links card below, no auto-jump to any site */
+  document.getElementById("paste-go-btn").addEventListener("click", function(){
+    if(!(navigator.clipboard && navigator.clipboard.readText)){
+      input.focus();
+      setStatus("长按输入框粘贴链接，或直接点下面下载站链接去浏览器粘贴。", "err");
+      return;
+    }
+    navigator.clipboard.readText().then(function(t){
+      if(!t){
+        setStatus("剪贴板是空的，先去复制一条链接。", "err");
+        return;
+      }
+      input.value = t;
+      currentClean = "";           /* force re-render even if same link */
+      var info = parseNow();
+      if(!info){
+        setStatus("剪贴板里没找到链接，检查一下复制的是不是 IG / 抖音 / YouTube 链接。", "err");
+        return;
+      }
+      setStatus(info.platform === "douyin"
+        ? "已识别抖音链接，点下面红色按钮回抖音保存。"
+        : info.platform === "file"
+          ? "已识别文件直链，点下面红色按钮直接下。"
+          : "已识别，点下面任意下载站链接（会自动复制干净链接）。", "ok");
+      resultCard.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }).catch(function(){
+      input.focus();
+      setStatus("浏览器不让直接读剪贴板，长按输入框手动粘贴，或直接点下面下载站链接。", "err");
+    });
+  });
+
+  /* tapping a download site copies the clean link first (when one is
+     pasted above), so it can be pasted straight into that site */
+  var siteLinks = document.querySelectorAll("#links-card .site");
+  for(var s = 0; s < siteLinks.length; s++){
+    siteLinks[s].addEventListener("click", function(){
+      if(!currentClean) return;
+      var clean = currentClean;
+      function done(){
+        linksStatus.textContent = "已复制干净链接，到站里粘贴即可：" + clean;
+        linksStatus.className = "status ok";
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(clean).then(done).catch(function(){});
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
