@@ -72,12 +72,6 @@
   .note{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}
   .dl-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
   .dl-pair .btn{width:100%;height:100%;padding-left:10px;padding-right:10px;font-size:16px;line-height:1.3}
-  .quality-title{font-size:15px;font-weight:700;margin:0 0 10px}
-  .quality-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .quality-grid .btn{width:100%;min-height:76px;flex-direction:column;gap:2px;padding:12px 8px;line-height:1.25}
-  .quality-name{font-size:19px;font-weight:800;letter-spacing:-.01em}
-  .quality-sound{font-size:13px;font-weight:700;color:var(--ok)}
-  .quality-grid .btn.primary .quality-sound{color:inherit}
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .actions .btn{width:100%}
   @media (max-width:420px){.actions{grid-template-columns:1fr}}
@@ -110,7 +104,7 @@
 <body>
 <main class="wrap">
   <h1>粘贴链接，直接下载</h1>
-  <p class="lead"><strong>IG</strong> 用手机捷径 · <strong>TikTok</strong> 本页直下有声原画 · <strong>YouTube</strong> 跳站选有声档 · <strong>抖音</strong> 回 App 保存。粘贴链接会自动识别平台。</p>
+  <p class="lead"><strong>IG</strong> 用手机捷径 · <strong>TikTok</strong> 本页直下有声原画 · <strong>YouTube</strong> 电脑油猴脚本下，或发链接给我下 · <strong>抖音</strong> 回 App 保存。粘贴链接会自动识别平台。</p>
 
   <section class="card" aria-labelledby="paste-h">
     <label class="field-label" id="paste-h" for="url-input">链接或整段分享文案</label>
@@ -163,11 +157,10 @@
     </a>
 
     <h3 class="group-title">YouTube</h3>
-    <a class="site" href="https://www.savepanda.io/youtube-downloader" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SavePanda · YouTube<span class="tag">跳站 · 有声已合并</span></span>
-      <span class="site-desc">只选这四档：原画质（最高档）、2160p 4K、1440p 2K、1080p，全部有声已合并；1080p 以上由站方服务器合并，要等一会儿</span></span>
-      <span class="site-url">savepanda.io/youtube-downloader</span><span class="site-arrow" aria-hidden="true">›</span>
-    </a>
+    <div class="route-row">
+      <span class="site-main"><span class="site-name">电脑油猴脚本下<span class="tag">电脑可用</span></span>
+      <span class="site-desc">电脑 Chrome 装油猴「万能影片下载器」脚本（Greasy Fork 574417），开 VPN 后在 YouTube 视频页点下载按钮；或把链接发给我，我在云端下好发你。手机上没有靠谱的 YouTube 直下路，跳站都实测坏了</span></span>
+    </div>
 
     <h3 class="group-title">抖音</h3>
     <div class="route-row">
@@ -177,7 +170,7 @@
     <p class="status" id="links-status" role="status" aria-live="polite"></p>
   </section>
 
-  <p class="foot">已撤掉实测坏路：SavePanda 的 IG 页（慢、下载成 68 字节空文件），IG 改走上面捷径。TikTok 有声直链由 tikwm 即时解析、短效，拿到立刻下；封面预览经 microlink 取图。私密内容下不了；只下你有权保存的内容，转发前先取得作者授权。</p>
+  <p class="foot">已撤掉实测坏路：SavePanda 的 IG 页（慢、下载成 68 字节空文件），IG 改走上面捷径；SavePanda 的 YouTube 页（5 次全中断、最高只给 1080p），YouTube 改走电脑油猴脚本或发链接给我下。TikTok 有声直链由 tikwm 即时解析、短效，拿到立刻下；封面预览经 microlink 取图。私密内容下不了；只下你有权保存的内容，转发前先取得作者授权。</p>
 </main>
 
 <script>
@@ -372,14 +365,7 @@
         '<a class="btn ghost" id="ig-silent" href="https://www.saveanything.app/" target="_blank" rel="noopener">无声/图片备用</a>' +
         '<a class="btn ghost" id="ig-grabfy" href="https://grabfy.com/" target="_blank" rel="noopener">Grabfy 救急（免费1次）</a></div>';
     } else if(info.platform === "youtube"){
-      html += '<p class="quality-title">选择画质（不降画质，全部有声已合并）</p>';
-      html += '<div class="quality-grid">' +
-        '<a class="btn primary yt-quality" data-quality="原画质（最高档）" href="https://www.savepanda.io/youtube-downloader" target="_blank" rel="noopener"><span class="quality-name">原画质（最高档）</span><span class="quality-sound">有声已合并</span></a>' +
-        '<a class="btn ghost yt-quality" data-quality="2160p 4K 超清" href="https://www.savepanda.io/youtube-downloader" target="_blank" rel="noopener"><span class="quality-name">2160p 4K 超清</span><span class="quality-sound">有声已合并</span></a>' +
-        '<a class="btn ghost yt-quality" data-quality="1440p 2K" href="https://www.savepanda.io/youtube-downloader" target="_blank" rel="noopener"><span class="quality-name">1440p 2K</span><span class="quality-sound">有声已合并</span></a>' +
-        '<a class="btn ghost yt-quality" data-quality="1080p 高清" href="https://www.savepanda.io/youtube-downloader" target="_blank" rel="noopener"><span class="quality-name">1080p 高清</span><span class="quality-sound">有声已合并</span></a>' +
-        '</div>';
-      html += '<p class="note" id="yt-dl-note">点档位会自动复制链接并打开 SavePanda YouTube 页，过去粘贴选对应档。原画质是最高档，有就下那个；1080p 以上站方服务器合并，要等一会儿。</p>';
+      html += '<p class="note" style="text-align:left;margin-top:0">本站不下 YouTube：跳站都实测坏了（SavePanda 5 次全中断）。电脑上用油猴「万能影片下载器」脚本（Greasy Fork 574417），开 VPN 后在视频页点下载按钮；或把链接发给我，我在云端下好发你。</p>';
     } else {
       html += '<p class="note" style="text-align:left;margin-top:0">已识别。去下面备用站下载，干净链接会自动复制，过去粘贴即可。</p>';
     }
@@ -425,18 +411,6 @@
         }
         setStatus("已复制干净链接，到 SaveAnything 粘贴下无声版、图片或图文帖。", "ok");
       });
-    }
-
-    if(info.platform === "youtube"){
-      var ytQualities = resultEl.querySelectorAll(".yt-quality");
-      for(var q = 0; q < ytQualities.length; q++){
-        ytQualities[q].addEventListener("click", function(){
-          if(navigator.clipboard && navigator.clipboard.writeText){
-            navigator.clipboard.writeText(info.clean).catch(function(){});
-          }
-          setStatus("已复制干净链接，到 SavePanda 的 YouTube 专用页粘贴后选 " + this.getAttribute("data-quality") + " 有声已合并档。", "ok");
-        });
-      }
     }
 
     /* instant cover where the URL alone gives one */
@@ -565,7 +539,7 @@
         : info.platform === "instagram"
           ? "已识别 Instagram：主路是手机捷径，普通画质快、高清转码慢。"
           : info.platform === "youtube"
-            ? "已识别 YouTube：选原画质 / 2160p / 1440p / 1080p，全部有声已合并。"
+            ? "已识别 YouTube：本站不下 YouTube，电脑用油猴脚本，或发链接给我下。"
           : info.platform === "douyin"
           ? "已识别抖音链接，点下面红色按钮回抖音保存。"
           : info.platform === "file"
