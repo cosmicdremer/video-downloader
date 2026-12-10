@@ -49,7 +49,7 @@ jobs:
 
       - name: Install yt-dlp
         run: |
-          python3 -m pip install -U yt-dlp
+          python3 -m pip install -U yt-dlp bgutil-ytdlp-pot-provider
           python3 -m yt_dlp --version
 
       - name: Download video (best up to 1080p, audio merged to MP4)
@@ -61,6 +61,7 @@ jobs:
             --extractor-args "youtube:player_client=web_safari,web_embedded,visionos" \
             -f "bv*[height<=1080]+ba/b[height<=1080]" \
             --merge-output-format mp4 \
+            --js-runtimes node \
             -o "%(title)s.%(ext)s" \
             "${{ steps.geturl.outputs.url }}"
           echo "--- downloaded files ---"
