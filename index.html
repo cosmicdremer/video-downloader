@@ -85,6 +85,9 @@
   .site-url{font-size:13px;font-weight:600;color:var(--accent);word-break:break-all}
   .site-arrow{color:var(--muted);font-size:18px;flex:none}
   .links-note{font-size:13px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+  .sound-tip{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin:10px 0 2px}
+  .sound-tip strong{color:var(--ink)}
+  .tag{display:inline-block;vertical-align:2px;margin-left:7px;font-size:12px;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:1px 8px}
   .foot{margin-top:18px;font-size:12.5px;color:var(--muted)}
   .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
   @keyframes sp{to{transform:rotate(360deg)}}
@@ -94,7 +97,7 @@
 <body>
 <main class="wrap">
   <h1>粘贴链接，选下载站</h1>
-  <p class="lead">支持 <strong>Instagram、抖音、YouTube</strong> 和文件直链。不再自动跳转 cobalt（它总卡在 sunny.imput.net），下面链接区自己点、去浏览器操作，哪个站顺用哪个。</p>
+  <p class="lead">支持 <strong>Instagram、抖音、YouTube</strong> 和文件直链。<strong>先选有声音的档，再选画质</strong>——1080p / 4K 档常常只有画面、声音是分开的，选错档下下来就是无声版。</p>
 
   <section class="card" aria-labelledby="paste-h">
     <label class="field-label" id="paste-h" for="url-input">链接，或整段分享文案（也可以不粘，直接点下面链接）</label>
@@ -116,32 +119,33 @@
 
   <section class="card" id="links-card" aria-labelledby="links-h">
     <h2 id="links-h">下载站链接（浏览器打开）</h2>
-    <p class="links-sub">上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴、选最高画质下载。一个卡住就换下一个，别等。</p>
+    <p class="links-sub">上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴、选<strong>带声音的最高画质</strong>下载。一个卡住就换下一个，别等。</p>
+    <div class="sound-tip"><strong>已经下到无声版？</strong>不用换链接，用下面第一个 <strong>SavePanda</strong> 把同一条重新下一次：选 MP4 里标注带声音（with audio）的最高档，它称高清档会把声音合并进去。档位没标注声音时，YouTube 选 720p 或更低的 MP4，别选 1080p / 4K；写着 video only / no audio 的档一律别选。</div>
     <a class="site" href="https://www.savepanda.io/" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SavePanda</span>
-      <span class="site-desc">Instagram / YouTube / TikTok，称最高 4K、无水印、免登录</span></span>
+      <span class="site-main"><span class="site-name">SavePanda<span class="tag">有声优先</span></span>
+      <span class="site-desc">Instagram / YouTube / TikTok，站方称高清档会合并声音，最高 4K、无水印、免登录</span></span>
       <span class="site-url">savepanda.io</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <a class="site" href="https://saveig.in/savefrom/" target="_blank" rel="noopener">
       <span class="site-main"><span class="site-name">SaveIG</span>
-      <span class="site-desc">Instagram / YouTube（称最高 2160p）/ TikTok，免登录</span></span>
+      <span class="site-desc">Instagram / YouTube（称最高 2160p）/ TikTok，免登录；高清档可能无声，选档看清标注</span></span>
       <span class="site-url">saveig.in/savefrom</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <a class="site" href="https://www.saveanything.app/" target="_blank" rel="noopener">
       <span class="site-main"><span class="site-name">SaveAnything</span>
-      <span class="site-desc">Instagram（含图文帖逐张选）/ TikTok，无 YouTube，免登录</span></span>
+      <span class="site-desc">Instagram（含图文帖逐张选）/ TikTok，无 YouTube，免登录；选 MP4 带声音档</span></span>
       <span class="site-url">saveanything.app</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <a class="site" id="cobalt-link" href="https://cobalt.tools/" target="_blank" rel="noopener">
       <span class="site-main"><span class="site-name">cobalt</span>
-      <span class="site-desc">Instagram / TikTok 等（主站已停 YouTube）；卡在 sunny.imput.net 就换上面三个</span></span>
+      <span class="site-desc">Instagram / TikTok 等，会合并声音（主站已停 YouTube）；卡在 sunny.imput.net 就换上面三个</span></span>
       <span class="site-url">cobalt.tools</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <p class="links-note">抖音没有靠谱的网页下载站，回抖音 App 点「分享 → 保存本地」（作者允许保存时才有，可能带水印）。</p>
     <p class="status" id="links-status" role="status" aria-live="polite"></p>
   </section>
 
-  <p class="foot">上面四个是第三方免费站，画质以站内选项为准（源是 4K 才有 4K，IG 上限约 1080p）；私密内容下不了。封面预览会把链接发给公开接口 microlink 取图。只下载你有权保存的内容，转发前先取得作者授权。</p>
+  <p class="foot">上面四个是第三方免费站，画质以站内选项为准（源是 4K 才有 4K，IG 上限约 1080p；1080p / 4K 裸档常无声，以带声音标注为准）；私密内容下不了。封面预览会把链接发给公开接口 microlink 取图。只下载你有权保存的内容，转发前先取得作者授权。</p>
 </main>
 
 <script>
@@ -293,7 +297,7 @@
       html += '<a class="btn primary big" href="' + esc(info.clean) + '" target="_blank" rel="noopener">打开抖音原帖保存</a>';
       html += '<p class="note">进抖音后点「分享 → 保存本地」（作者允许保存时才有此按钮，可能带水印）。</p>';
     } else {
-      html += '<p class="note" style="text-align:left;margin-top:0">已识别。去下面「下载站链接」点任意一个站——干净链接会自动复制，过去粘贴、选最高画质下载。</p>';
+      html += '<p class="note" style="text-align:left;margin-top:0">已识别。去下面点 <strong>SavePanda</strong>（有声优先）——干净链接会自动复制，过去粘贴、选带声音的最高画质下载；别选写着 video only / no audio 的档，那种只有画面。</p>';
     }
 
     html += '<div class="actions">';
@@ -437,7 +441,7 @@
         ? "已识别抖音链接，点下面红色按钮回抖音保存。"
         : info.platform === "file"
           ? "已识别文件直链，点下面红色按钮直接下。"
-          : "已识别，点下面任意下载站链接（会自动复制干净链接）。", "ok");
+          : "已识别，点下面 SavePanda（有声优先，会自动复制干净链接）。", "ok");
       resultCard.scrollIntoView({behavior:"smooth", block:"nearest"});
     }).catch(function(){
       input.focus();
