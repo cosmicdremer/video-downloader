@@ -88,6 +88,7 @@
   .sound-tip{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin:10px 0 2px}
   .sound-tip strong{color:var(--ink)}
   .tag{display:inline-block;vertical-align:2px;margin-left:7px;font-size:12px;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:1px 8px}
+  .tag.warn{color:var(--accent);border-color:var(--accent)}
   .foot{margin-top:18px;font-size:12.5px;color:var(--muted)}
   .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
   @keyframes sp{to{transform:rotate(360deg)}}
@@ -96,8 +97,8 @@
 </head>
 <body>
 <main class="wrap">
-  <h1>粘贴链接，选下载站</h1>
-  <p class="lead">支持 <strong>Instagram、抖音、YouTube</strong> 和文件直链。<strong>先选有声音的档，再选画质</strong>——1080p / 4K 档常常只有画面、声音是分开的，选错档下下来就是无声版。</p>
+  <h1>粘贴链接，直接下载</h1>
+  <p class="lead">支持 <strong>TikTok、Instagram、抖音、YouTube</strong> 和文件直链。TikTok 粘贴后点<strong>「有声原画下载」</strong>，本页直接下带声音的原画质；其他平台去备用站时，只选写着 <strong>merged / with audio</strong> 的档，写着 <strong>video-only、no audio、NO MERGE</strong> 的高清档是无声的，别选。</p>
 
   <section class="card" aria-labelledby="paste-h">
     <label class="field-label" id="paste-h" for="url-input">链接，或整段分享文案（也可以不粘，直接点下面链接）</label>
@@ -118,34 +119,34 @@
   </section>
 
   <section class="card" id="links-card" aria-labelledby="links-h">
-    <h2 id="links-h">下载站链接（浏览器打开）</h2>
-    <p class="links-sub">上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴、选<strong>带声音的最高画质</strong>下载。一个卡住就换下一个，别等。</p>
-    <div class="sound-tip"><strong>已经下到无声版？</strong>不用换链接，用下面第一个 <strong>SavePanda</strong> 把同一条重新下一次：选 MP4 里标注带声音（with audio）的最高档，它称高清档会把声音合并进去。档位没标注声音时，YouTube 选 720p 或更低的 MP4，别选 1080p / 4K；写着 video only / no audio 的档一律别选。</div>
+    <h2 id="links-h">备用下载站（浏览器打开）</h2>
+    <p class="links-sub">TikTok 先用上面本页的<strong>「有声原画下载」</strong>，失败了再用下面备用站。上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴下载。一个卡住就换下一个，别等。</p>
+    <div class="sound-tip"><strong>TikTok 已经下到无声版？</strong>那是选了 SavePanda 的 HD 1920p 档——它明确写着 <strong>INSTANT · NO MERGE</strong>，<strong>AUDIO MUSIC ONLY</strong> 在下面分开，所以那档只有画面。别再选它，回本页粘贴同一条链接，点<strong>「有声原画下载」</strong>。IG / YouTube 去备用站时同理：只选 merged / with audio，video-only / no audio / NO MERGE 一律是无声档。</div>
     <a class="site" href="https://www.savepanda.io/" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SavePanda<span class="tag">有声优先</span></span>
-      <span class="site-desc">Instagram / YouTube / TikTok，站方称高清档会合并声音，最高 4K、无水印、免登录</span></span>
+      <span class="site-main"><span class="site-name">SavePanda<span class="tag warn">TikTok HD 无声</span></span>
+      <span class="site-desc">Instagram / YouTube 备用；TikTok 的 HD 1920p 写着 NO MERGE、声音分开，别选那档要声音</span></span>
       <span class="site-url">savepanda.io</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <a class="site" href="https://saveig.in/savefrom/" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SaveIG</span>
-      <span class="site-desc">Instagram / YouTube（称最高 2160p）/ TikTok，免登录；高清档可能无声，选档看清标注</span></span>
+      <span class="site-main"><span class="site-name">SaveIG<span class="tag warn">看清无声档</span></span>
+      <span class="site-desc">Instagram / YouTube 备用，免登录；1080p / 2160p 若写 video-only / no audio 就是无声，只选 merged / with audio</span></span>
       <span class="site-url">saveig.in/savefrom</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <a class="site" href="https://www.saveanything.app/" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">SaveAnything</span>
-      <span class="site-desc">Instagram（含图文帖逐张选）/ TikTok，无 YouTube，免登录；选 MP4 带声音档</span></span>
+      <span class="site-main"><span class="site-name">SaveAnything<span class="tag warn">看清无声档</span></span>
+      <span class="site-desc">Instagram（含图文帖逐张选）备用，无 YouTube，免登录；只选 MP4 merged / with audio，NO MERGE 是无声</span></span>
       <span class="site-url">saveanything.app</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <a class="site" id="cobalt-link" href="https://cobalt.tools/" target="_blank" rel="noopener">
       <span class="site-main"><span class="site-name">cobalt</span>
-      <span class="site-desc">Instagram / TikTok 等，会合并声音（主站已停 YouTube）；卡在 sunny.imput.net 就换上面三个</span></span>
+      <span class="site-desc">Instagram 等备用，会合并声音（主站已停 YouTube）；卡在 sunny.imput.net 就换上面三个</span></span>
       <span class="site-url">cobalt.tools</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <p class="links-note">抖音没有靠谱的网页下载站，回抖音 App 点「分享 → 保存本地」（作者允许保存时才有，可能带水印）。</p>
     <p class="status" id="links-status" role="status" aria-live="polite"></p>
   </section>
 
-  <p class="foot">上面四个是第三方免费站，画质以站内选项为准（源是 4K 才有 4K，IG 上限约 1080p；1080p / 4K 裸档常无声，以带声音标注为准）；私密内容下不了。封面预览会把链接发给公开接口 microlink 取图。只下载你有权保存的内容，转发前先取得作者授权。</p>
+  <p class="foot">TikTok 有声原画链接由公开接口 tikwm 即时解析（链接会发给该接口，直链短效、拿到请立刻下载）；备用站画质以站内选项为准，video-only / no audio / NO MERGE 都是无声档。私密内容下不了。封面预览会把链接发给公开接口 microlink 取图。只下载你有权保存的内容，转发前先取得作者授权。</p>
 </main>
 
 <script>
@@ -224,7 +225,9 @@
       return info;
     }
     if(host === "tiktok.com" || host === "vm.tiktok.com" || host === "vt.tiktok.com"){
+      var tm = path.match(/^\/(@[^\/]+)\/video\/(\d+)/);
       info.platform = "tiktok"; info.label = "TikTok"; info.badge = "dy"; info.type = "视频";
+      if(tm){ info.id = tm[2]; info.clean = "https://www.tiktok.com/" + tm[1] + "/video/" + tm[2]; }
       return info;
     }
     return info;
@@ -282,6 +285,45 @@
     }
   }
 
+  /* TikTok: tikwm resolves the original link to a no-watermark MP4 that
+     already contains the sound. hdplay (when present) is the clearer
+     encode; play is the original-quality one. The CDN link is signed and
+     short-lived, so it is fetched fresh on every paste and never cached. */
+  function resolveTikTok(info, myToken){
+    var slot = document.getElementById("tiktok-dl-slot");
+    var note = document.getElementById("tiktok-dl-note");
+    if(!slot) return;
+    slot.innerHTML = '<button class="btn primary big" type="button" disabled><span class="spin"></span> 正在取有声原画链接…</button>';
+    if(note) note.textContent = "正在解析，马上就好。";
+    fetch("https://www.tikwm.com/api/?url=" + encodeURIComponent(info.raw), {cache:"no-store"})
+      .then(function(r){
+        if(!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      })
+      .then(function(j){
+        if(myToken !== token) return;
+        var d = (j && j.data) || {};
+        var url = d.hdplay || d.play || "";
+        if(!/^https:\/\//i.test(url)) throw new Error("no play url");
+        var name = "tiktok-" + (d.id || info.id || "video") + ".mp4";
+        slot.innerHTML = '<a class="btn primary big" id="tiktok-dl" href="' + esc(url) +
+          '" download="' + esc(name) + '" target="_blank" rel="noopener">有声原画下载</a>';
+        if(note) note.textContent = (d.hdplay ? "已拿到更高清的有声原画（hdplay），" : "已拿到带声音的原画质（play），") +
+          "点上面按钮立刻下载；若 iPhone 打开播放页，点分享 → 存储视频。不要去选 SavePanda 的 NO MERGE 无声档。";
+        var a = document.getElementById("tiktok-dl");
+        if(a) a.addEventListener("click", function(){
+          setStatus("已开始下载有声原画：" + name, "ok");
+        });
+      })
+      .catch(function(){
+        if(myToken !== token) return;
+        slot.innerHTML = '<button class="btn primary big" type="button" id="tiktok-retry">有声原画下载（重试）</button>';
+        if(note) note.innerHTML = "这次没取到有声原画链接，点上面重试；还不行就用下面备用站，但避开写着 <strong>NO MERGE / video-only / no audio</strong> 的无声档（SavePanda 的 TikTok HD 1920p 就是无声档）。";
+        var retry = document.getElementById("tiktok-retry");
+        if(retry) retry.addEventListener("click", function(){ resolveTikTok(info, myToken); });
+      });
+  }
+
   /* ---- render: buttons first, cover later (never blocks) ---- */
   function render(info){
     var html = "";
@@ -296,8 +338,11 @@
     } else if(info.platform === "douyin"){
       html += '<a class="btn primary big" href="' + esc(info.clean) + '" target="_blank" rel="noopener">打开抖音原帖保存</a>';
       html += '<p class="note">进抖音后点「分享 → 保存本地」（作者允许保存时才有此按钮，可能带水印）。</p>';
+    } else if(info.platform === "tiktok"){
+      html += '<div id="tiktok-dl-slot"></div>';
+      html += '<p class="note" id="tiktok-dl-note">正在解析，马上就好。</p>';
     } else {
-      html += '<p class="note" style="text-align:left;margin-top:0">已识别。去下面点 <strong>SavePanda</strong>（有声优先）——干净链接会自动复制，过去粘贴、选带声音的最高画质下载；别选写着 video only / no audio 的档，那种只有画面。</p>';
+      html += '<p class="note" style="text-align:left;margin-top:0">已识别。去下面备用站下载——干净链接会自动复制，过去粘贴后只选写着 <strong>merged / with audio</strong> 的档；写着 <strong>video-only / no audio / NO MERGE</strong> 的 1080p / 4K 档只有画面、没有声音，别选。</p>';
     }
 
     html += '<div class="actions">';
@@ -315,6 +360,7 @@
     if(dlFile) dlFile.addEventListener("click", function(){
       downloadUrl(info.raw, info.id || "media", dlFile);
     });
+    if(info.platform === "tiktok") resolveTikTok(info, token);
 
     /* instant cover where the URL alone gives one */
     if(info.platform === "youtube" && info.id){
@@ -325,6 +371,8 @@
     } else if(info.platform === "file" && /\.(mp4|mov|webm|m4v)$/i.test(info.raw)){
       document.getElementById("cover-slot").innerHTML =
         '<figure class="cover"><video controls playsinline preload="metadata" src="' + esc(info.raw) + '"></video></figure>';
+    } else if(info.platform === "tiktok"){
+      /* no cover fetch: keep the 有声原画下载 button immediate */
     } else {
       fetchCoverInBackground(info);
     }
@@ -389,7 +437,7 @@
     }
     var info = classify(raw);
     if(!info) return null;
-    if(info.clean === currentClean) return info;   /* already showing */
+    if(info.clean === currentClean && info.platform !== "tiktok") return info;   /* already showing; TikTok re-resolves for a fresh signed link */
     currentClean = info.clean;
     updateCobaltLink();
     token++;
@@ -437,11 +485,13 @@
         setStatus("剪贴板里没找到链接，检查一下复制的是不是 IG / 抖音 / YouTube 链接。", "err");
         return;
       }
-      setStatus(info.platform === "douyin"
-        ? "已识别抖音链接，点下面红色按钮回抖音保存。"
-        : info.platform === "file"
-          ? "已识别文件直链，点下面红色按钮直接下。"
-          : "已识别，点下面 SavePanda（有声优先，会自动复制干净链接）。", "ok");
+      setStatus(info.platform === "tiktok"
+        ? "已识别 TikTok，点下面「有声原画下载」直接下带声音的原画质。"
+        : info.platform === "douyin"
+          ? "已识别抖音链接，点下面红色按钮回抖音保存。"
+          : info.platform === "file"
+            ? "已识别文件直链，点下面红色按钮直接下。"
+            : "已识别，去下面备用站下载，只选 merged / with audio，避开 video-only / NO MERGE 无声档。", "ok");
       resultCard.scrollIntoView({behavior:"smooth", block:"nearest"});
     }).catch(function(){
       input.focus();
