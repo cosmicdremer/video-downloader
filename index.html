@@ -122,7 +122,7 @@
 
   <section class="card" id="links-card" aria-labelledby="links-h">
     <h2 id="links-h">备用下载站（浏览器打开）</h2>
-    <p class="links-sub">TikTok 上面两个选项并列：<strong>「有声原画下载」</strong>和保留的<strong>「无声高清下载」</strong>，下面备用站也全部保留。上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴下载。一个卡住就换下一个，别等。</p>
+    <p class="links-sub">TikTok 上面两个选项并列：<strong>「有声原画下载」</strong>和保留的<strong>「无声高清下载」</strong>，下面三个备用站保留。上面粘贴过链接时，<strong>点任意一个站会自动复制干净链接</strong>，到站里粘贴下载。一个卡住就换下一个，别等。</p>
     <div class="sound-tip"><strong>有声、无声两个版本都保留。</strong>SavePanda 的 HD 1920p 档写着 <strong>INSTANT · NO MERGE</strong>，<strong>AUDIO MUSIC ONLY</strong> 在下面分开，所以那档是无声高清版，原样保留可选；想要带声音的原画质，就点上面的<strong>「有声原画下载」</strong>。IG / YouTube 去备用站时同理：merged / with audio 是有声档，video-only / no audio / NO MERGE 是无声档，按需选。</div>
     <a class="site" href="https://www.savepanda.io/" target="_blank" rel="noopener">
       <span class="site-main"><span class="site-name">SavePanda<span class="tag">TikTok HD 无声 · 保留</span></span>
@@ -138,11 +138,6 @@
       <span class="site-main"><span class="site-name">SaveAnything<span class="tag">有声 / 无声看标注</span></span>
       <span class="site-desc">Instagram（含图文帖逐张选）备用，无 YouTube，免登录；MP4 merged / with audio 是有声档，NO MERGE 是无声档，两个版本都保留</span></span>
       <span class="site-url">saveanything.app</span><span class="site-arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="site" id="cobalt-link" href="https://cobalt.tools/" target="_blank" rel="noopener">
-      <span class="site-main"><span class="site-name">cobalt</span>
-      <span class="site-desc">Instagram 等备用，会合并声音（主站已停 YouTube）；卡在 sunny.imput.net 就换上面三个</span></span>
-      <span class="site-url">cobalt.tools</span><span class="site-arrow" aria-hidden="true">›</span>
     </a>
     <p class="links-note">抖音没有靠谱的网页下载站，回抖音 App 点「分享 → 保存本地」（作者允许保存时才有，可能带水印）。</p>
     <p class="status" id="links-status" role="status" aria-live="polite"></p>
@@ -235,15 +230,8 @@
     return info;
   }
 
-  /* No auto-jump anywhere: the links card is operated by hand in the
-     browser. cobalt is just one of four sites there; its link carries the
-     clean URL as a prefill when one is known. */
-  var cobaltLink = document.getElementById("cobalt-link");
+  /* No auto-jump anywhere: the links card is operated by hand in the browser. */
   var linksStatus = document.getElementById("links-status");
-  function updateCobaltLink(){
-    cobaltLink.href = currentClean ? ("https://cobalt.tools/#" + currentClean)
-                                   : "https://cobalt.tools/";
-  }
 
   /* ---- download helpers ---- */
   function saveBlob(blob, filename){
@@ -442,7 +430,6 @@
     var raw = extractUrl(input.value.trim());
     if(!raw){
       token++; currentClean = "";
-      updateCobaltLink();
       resultCard.classList.remove("show");
       resultEl.innerHTML = "";
       return null;
@@ -451,7 +438,6 @@
     if(!info) return null;
     if(info.clean === currentClean && info.platform !== "tiktok") return info;   /* already showing; TikTok re-resolves for a fresh signed link */
     currentClean = info.clean;
-    updateCobaltLink();
     token++;
     setStatus("");
     render(info);
